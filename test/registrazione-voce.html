@@ -11,12 +11,16 @@
     <script src="./site.js" defer></script>
     <style>
         .vocal-actions { margin-top: 24px; }
-        .vocal-method { max-width: 1000px; margin-inline: auto; }
-        .vocal-method .method-steps { margin-top: 24px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-        .vocal-method .card { padding: 24px; }
-        .vocal-method .card h3 { font-size: 1.2rem; }
-        @media (max-width: 680px) {
-            .vocal-method .method-steps { grid-template-columns: 1fr; }
+        .vocal-details { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(22px, 4vw, 52px); max-width: 1280px; margin-inline: auto; }
+        .vocal-photo { display: block; width: 100%; height: auto; border: 1px solid #252525; border-radius: 14px; }
+        .vocal-method .section-title { text-align: left; }
+        .vocal-method .method-steps { margin-top: 20px; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+        .vocal-method .card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; align-items: baseline; padding: 20px; }
+        .vocal-method .icon-box { grid-row: span 2; margin: 0; font-size: 1.5rem; color: #bd77ff; }
+        .vocal-method .card h3 { margin: 0; font-size: 1.2rem; }
+        @media (max-width: 760px) {
+            .vocal-details { grid-template-columns: 1fr; }
+            .vocal-method .section-title { text-align: center; }
         }
     </style>
 </head>
@@ -53,21 +57,24 @@
             </div>
         </section>
 
-        <section class="section-padding inner-content vocal-method" aria-labelledby="vocal-method-title">
-            <h2 id="vocal-method-title" class="section-title">Metodo di lavoro</h2>
-            <div class="grid-3 method-steps">
-                <article class="card">
-                    <div class="icon-box" aria-hidden="true">01</div>
-                    <h3>Ascoltiamo il materiale</h3>
-                    <p>Partiamo da un colloquio: ascoltiamo la demo o la base, capiamo dove vuoi portare il pezzo e decidiamo su cosa lavorare.</p>
-                </article>
-                <article class="card">
-                    <div class="icon-box" aria-hidden="true">02</div>
-                    <h3>Proviamo la voce sul beat</h3>
-                    <p>Registriamo una bozza vocale per sentire come funzionano insieme voce e base.</p>
-                </article>
-            </div>
-        </section>
+        <div class="section-padding inner-content vocal-details">
+            <img class="vocal-photo" src="./img/microfono-in-studio.webp" width="1265" height="712" alt="Microfono da studio con filtro antipop" decoding="async">
+            <section class="vocal-method" aria-labelledby="vocal-method-title">
+                <h2 id="vocal-method-title" class="section-title">Metodo di lavoro</h2>
+                <div class="grid-3 method-steps">
+                    <article class="card">
+                        <div class="icon-box" aria-hidden="true">01</div>
+                        <h3>Ascoltiamo il materiale</h3>
+                        <p>Partiamo da un colloquio: ascoltiamo la demo o la base, capiamo dove vuoi portare il pezzo e decidiamo su cosa lavorare.</p>
+                    </article>
+                    <article class="card">
+                        <div class="icon-box" aria-hidden="true">02</div>
+                        <h3>Proviamo la voce sul beat</h3>
+                        <p>Registriamo una bozza vocale per sentire come funzionano insieme voce e base.</p>
+                    </article>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer>
@@ -76,7 +83,7 @@
             <a href="https://www.facebook.com/joboscheti" class="social-link" title="Facebook"><svg viewBox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/></svg></a>
             <a href="https://www.youtube.com/@JBPROJECTSTUDIO" class="social-link" title="YouTube"><svg viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></a>
         </div>
-        <div class="copyright">© 2026 JB Project Studio - P.IVA: 02426720567 | All rights reserved.</div> 
+        <div class="copyright">© 2026 JB Project Studio - P.IVA: 02426720567 | All rights reserved.</div>
     </footer>
 </body>
 </html>
