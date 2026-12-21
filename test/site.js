@@ -44,6 +44,21 @@
         // 4. LISTA RECENSIONI
         const REVIEWS_DATA = [
             {
+                name: "Lidia Callau Cisneros",
+                role: "Recensione Google",
+                text: "Jo è un produttore eccezionale; offre guida e supporto, restando sempre disponibile e dedito al progetto. La passione che mette nel suo lavoro contribuisce in modo significativo alla crescita del progetto. È una persona meravigliosa e un professionista fantastico con cui lavorare e collaborare."
+            },
+            {
+                name: "Sara tesoro",
+                role: "Recensione Google",
+                text: "Grande professionista,bravissimo nel suo lavoro!\nSi sente la passione che ci mette, inoltre se qualcosa non va, riesce a capire cosa , e da cosa è  dovuto, aggiustando subito il \"difetto\".\nÈ una persona che sa ascoltare le richieste che gli vengono fatte ,  e fa il possibile per rispettarle, consigliatissimo!"
+            },
+            {
+                name: "Manolo Bagnato",
+                role: "Recensione Google",
+                text: "Mi ci trovo benissimo!\nPresente, ferrato, preciso e soprattutto ci mette passione e amore per la musica.\nHo apprezzato tanto la presenza e la pazienza. Io continuerò la mia esperienza musicale qui."
+            },
+            {
                 name: "Alex M.",
                 role: "Cantautore neomelodico",
                 text: "Che dire è un vero professionista, ma nella musica non basta la professione, ci vuole anche un vero produttore artistico, che ti segua nelle varie fasi della produzione, e lui è davvero un portento, riesce a capirti, e tirar fuori quello che neanche tu sapevi di avere, sarà dura trovar meglio, sono felice di lavorare con lui, lo straconsiglio, mi ringrazierete."
@@ -494,25 +509,33 @@
             const container = document.getElementById('reviews-grid');
             if(!container || typeof REVIEWS_DATA === 'undefined') return;
             
-            container.innerHTML = '';
-            
+            const cards = document.createDocumentFragment();
+            const template = document.createElement('template');
+
             REVIEWS_DATA.forEach(review => {
-                const initial = review.name.charAt(0);
-                const cardHTML = `
+                template.innerHTML = `
                     <div class="review-card">
                         <div class="review-header">
-                            <div class="review-avatar">${initial}</div>
+                            <div class="review-avatar"></div>
                             <div class="review-author">
-                                <h4>${review.name}</h4>
-                                <span>${review.role}</span>
+                                <h4></h4>
+                                <span></span>
                             </div>
                             <svg class="card-g-icon" viewBox="0 0 24 24"><path fill="#fff" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
                         </div>
-                        <p class="review-text">"${review.text}"</p>
+                        <p class="review-text"></p>
                     </div>
                 `;
-                container.innerHTML += cardHTML;
+                const card = template.content.firstElementChild;
+                card.querySelector('.review-avatar').textContent = review.name.charAt(0);
+                card.querySelector('.review-author h4').textContent = review.name;
+                card.querySelector('.review-author span').textContent = review.role;
+                const text = card.querySelector('.review-text');
+                text.textContent = '"' + review.text + '"';
+                if (review.text.includes('\n')) text.style.whiteSpace = 'pre-line';
+                cards.append(card);
             });
+            container.replaceChildren(cards);
         }
 
         function scrollReviews(direction) {
