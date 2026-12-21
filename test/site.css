@@ -941,3 +941,41 @@ main > section[id] { scroll-margin-top: 80px; }
     nav ul.active { visibility: visible; }
 }
 .method-steps h2 { font-size: 1.2rem; margin-bottom: 10px; }
+
+/* The split pages reuse the home hero without pushing their content below the fold. */
+.hero.hero--inner {
+    min-height: clamp(255px, 25vw, 360px);
+    justify-content: center;
+    padding: 52px 20px 46px;
+    background-image: linear-gradient(to bottom, rgba(5, 5, 5, .12) 0%, rgba(5, 5, 5, .2) 48%, var(--bg-color) 100%),
+                      linear-gradient(105deg, rgba(65, 12, 92, .36), rgba(5, 5, 5, .64) 56%, rgba(12, 5, 18, .38)),
+                      url('img/studio_back.jpg');
+    background-position: center 46%;
+}
+.hero--inner h1 {
+    max-width: 100%;
+    font-size: clamp(1.75rem, 5.3vw, 3.35rem);
+    margin-bottom: 10px;
+    text-shadow: 0 2px 16px #000;
+}
+.hero--inner h1::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    margin: 0 auto 18px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+.hero.hero--inner p {
+    max-width: 58ch;
+    margin: 0;
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    text-wrap: balance;
+}
+.inner-content { padding-top: clamp(20px, 3.5vw, 48px); }
+.inner-content .method-steps { margin-top: 0; }
+@media (max-width: 560px) {
+    .hero.hero--inner { min-height: 240px; padding-block: 34px; }
+}
