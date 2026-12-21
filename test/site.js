@@ -6,14 +6,14 @@
             {
                 title: "d0sky - L'hai voluto tu (rap pop)",
                 description: "Produzione Vocale | Mix & Master",
-                master: "audio/d0sky - l'hai voluto tu.mp3",
-                raw: "audio/d0sky - l'hai voluto tu_raw.mp3" 
+                master: "audio/d0sky - l'hai voluto tu (2).mp3",
+                raw: "audio/d0sky - l'hai voluto tu_raw (2).mp3" 
             },
             {
                 title: "Marco Delpapa - Ovunque e per sempre (rockpop)",
                 description: "Produzione artistica, musicale, registrazione, mix & mastering", 
-                master: "audio/Marco Delpapa ovunque e per sempre.mp3",
-                raw: "audio/Marco Delpapa ovunque e per sempre_raw.mp3" 
+                master: "audio/Marco Delpapa ovunque e per sempre (2).mp3",
+                raw: "audio/Marco Delpapa ovunque e per sempre_raw (2).mp3" 
             },
         ];
 
@@ -22,22 +22,22 @@
             {
                 title: "Laureato - Paris (Hip Hop)",
                 description: "Produzione artistica, musicale, registrazione, mix & mastering", 
-                src: "audio/Laureato - Paris.mp3"
+                src: "audio/Laureato - Paris (2).mp3"
             },
             {
                 title: "MZeta - Apocalisse (pop)",
                 description: "Produzione artistica, musicale, registrazione, mix & mastering", 
-                src: "audio/MZeta - apocalisse.mp3"
+                src: "audio/MZeta - apocalisse (2).mp3"
             },
             {
                 title: "Steve - Algofobia (Musica italiana)",
                 description: "Produzione artistica, musicale, registrazione, mix & mastering", 
-                src: "audio/Steve - Algofobia.mp3"
+                src: "audio/Steve - Algofobia (2).mp3"
             },
             {
                 title: "MZeta Feat JK - Jenga (pop rap)",
                 description: "Registrazione, Mix & Mastering su base", 
-                src: "audio/MZeta Jenga Feat jkmap.mp3"
+                src: "audio/MZeta Jenga Feat jkmap (2).mp3"
             },
         ];
 
