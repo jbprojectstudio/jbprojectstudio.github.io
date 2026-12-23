@@ -4,17 +4,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <title>Portfolio &amp; Demo | JB Project Studio</title>
-    <meta name="description" content="JB Project Studio a Viterbo: produzione musicale, direzione artistica, registrazione professionale, mix e mastering diretti da Jo Boschetti. Suono suonato e ingegneria audio.">
-    <meta name="keywords" content="studio registrazione viterbo, jo boschetti, giordano boschetti, produzione musicale viterbo, produzione artistica lazio, mix e master, beatmaking con strumenti">
+    <title>Portfolio: produzioni e mix prima/dopo | JB Project Studio</title>
+    <meta name="description" content="Ascolta i brani lavorati da Jo Boschetti e confronta il prima e il dopo. Esempi di produzione vocale, mix e mastering tra rap, pop e rock.">
     <meta name="author" content="Giordano Boschetti (Jo Boschetti)">
     
     <link rel="canonical" href="https://jbprojectstudio.com/portfolio.html">
     <link rel="icon" type="image/x-icon" href="./favicon.ico">
 
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jbprojectstudio.com/portfolio.html">
+    <meta property="og:title" content="Portfolio: produzioni e mix prima/dopo | JB Project Studio">
+    <meta property="og:description" content="Ascolta i brani lavorati da Jo Boschetti e confronta il prima e il dopo. Esempi di produzione vocale, mix e mastering tra rap, pop e rock.">
+    <meta property="og:image" content="https://jbprojectstudio.com/img/social-preview.jpg">
+    <meta property="og:image:alt" content="JB Project Studio">
+    <meta property="og:locale" content="it_IT">
 
-    <link rel="stylesheet" href="./site.css?v=lancio-20261222">
-    <script src="./site.js?v=lancio-20261222" defer></script>
+
+    <link rel="stylesheet" href="./site.css?v=seo-20261223">
+    <script src="./site.js?v=seo-20261223" defer></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="71caf286-9fa4-46c6-ac5a-9c33f528cabc" data-domains="jbprojectstudio.com,www.jbprojectstudio.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
 <body>
@@ -49,16 +56,16 @@
     <div class="section-padding inner-content">
         <div class="reveal active">
             <div class="dual-player-grid">
-                <div class="player-container" id="ab-player-root">
+                <section class="player-container" id="confronti" aria-labelledby="confronti-titolo">
                     <div>
-                        <div class="track-title-display" id="ab-track-title">Caricamento...</div>
-                        <div class="track-description-display" id="ab-track-description"></div>
+                        <div class="track-title-display" id="ab-track-title" aria-live="polite">d0sky: L&#x27;hai voluto tu</div>
+                        <div class="track-description-display" id="ab-track-description">Produzione vocale, mix e mastering</div>
                         
                         <div class="controls-wrapper">
                             <button class="play-btn-large" id="ab-play-btn" aria-label="Riproduci o metti in pausa il confronto mix">▶</button>
                             <div class="ab-switch-container">
-                                <button class="switch-btn active" data-track="A">RAW MIX</button>
-                                <button class="switch-btn" data-track="B">MASTER</button>
+                                <button type="button" class="switch-btn active" data-track="A" aria-pressed="true">RAW MIX</button>
+                                <button type="button" class="switch-btn" data-track="B" aria-pressed="false">MASTER</button>
                             </div>
                             <div class="progress-container">
                                 <span id="ab-current-time">0:00</span>
@@ -68,17 +75,31 @@
                         </div>
                     </div>
                     <div class="playlist-container">
-                        <div class="playlist-header">Confronto Mix</div>
-                        <ul class="playlist" id="ab-playlist-list"></ul>
+                        <h2 class="playlist-header" id="confronti-titolo">Prima e dopo</h2>
+                        <p class="playlist-intro">Scegli un brano e passa da RAW MIX (mix grezzo) a MASTER (versione finita) durante l’ascolto.</p>
+                        <ul class="playlist" id="ab-playlist-list">
+                            <li class="playlist-item" id="lhai-voluto-tu" data-src="./audio/d0sky%20-%20l%27hai%20voluto%20tu.mp3" data-raw="./audio/d0sky%20-%20l%27hai%20voluto%20tu_raw.mp3">
+                                <h3><button type="button" class="track-select" disabled><span class="track-name">L&#x27;hai voluto tu</span><span class="track-artist">d0sky</span></button></h3>
+                                <p class="track-genre">Rap pop</p>
+                                <p class="track-credit"><span>Jo Boschetti:</span> <span class="track-work">Produzione vocale, mix e mastering</span></p>
+                                <a class="context-link" href="./mix-mastering-online.html">Mix e mastering online</a>
+                            </li>
+                            <li class="playlist-item" id="ovunque-e-per-sempre" data-src="./audio/Marco%20Delpapa%20ovunque%20e%20per%20sempre.mp3" data-raw="./audio/Marco%20Delpapa%20ovunque%20e%20per%20sempre_raw.mp3">
+                                <h3><button type="button" class="track-select" disabled><span class="track-name">Ovunque e per sempre</span><span class="track-artist">Marco Delpapa</span></button></h3>
+                                <p class="track-genre">Pop rock</p>
+                                <p class="track-credit"><span>Jo Boschetti:</span> <span class="track-work">Produzione artistica e musicale, registrazione, mix e mastering</span></p>
+                                <a class="context-link" href="./mix-mastering-online.html">Mix e mastering online</a>
+                            </li>
+                        </ul>
                     </div>
-                    <audio id="audioA" preload="auto"></audio>
-                    <audio id="audioB" preload="auto"></audio>
-                </div>
+                    <audio id="audioA" preload="none"></audio>
+                    <audio id="audioB" preload="none"></audio>
+                </section>
 
-                <div class="player-container" id="portfolio-player-root">
+                <section class="player-container" id="lavori-finiti" aria-labelledby="lavori-titolo">
                     <div>
-                        <div class="track-title-display" id="port-track-title">Caricamento...</div>
-                        <div class="track-description-display" id="port-track-description"></div>
+                        <div class="track-title-display" id="port-track-title" aria-live="polite">Laureato: Paris</div>
+                        <div class="track-description-display" id="port-track-description">Produzione artistica e musicale, registrazione, mix e mastering</div>
 
                         <div class="controls-wrapper">
                             <button class="play-btn-large" id="port-play-btn" aria-label="Riproduci o metti in pausa il brano">▶</button>
@@ -91,11 +112,36 @@
                         </div>
                     </div>
                     <div class="playlist-container">
-                        <div class="playlist-header">Lavori Finiti</div>
-                        <ul class="playlist" id="port-playlist-list"></ul>
+                        <h2 class="playlist-header" id="lavori-titolo">Lavori finiti</h2>
+                        <ul class="playlist" id="port-playlist-list">
+                            <li class="playlist-item" id="paris" data-src="./audio/Laureato%20-%20Paris.mp3">
+                                <h3><button type="button" class="track-select" disabled><span class="track-name">Paris</span><span class="track-artist">Laureato</span></button></h3>
+                                <p class="track-genre">Hip hop</p>
+                                <p class="track-credit"><span>Jo Boschetti:</span> <span class="track-work">Produzione artistica e musicale, registrazione, mix e mastering</span></p>
+                                <a class="context-link" href="./metodo.html#produzione-musicale">Produzione e arrangiamento</a>
+                            </li>
+                            <li class="playlist-item" id="apocalisse" data-src="./audio/MZeta%20-%20apocalisse.mp3">
+                                <h3><button type="button" class="track-select" disabled><span class="track-name">Apocalisse</span><span class="track-artist">MZeta</span></button></h3>
+                                <p class="track-genre">Pop</p>
+                                <p class="track-credit"><span>Jo Boschetti:</span> <span class="track-work">Produzione artistica e musicale, registrazione, mix e mastering</span></p>
+                                <a class="context-link" href="./metodo.html#produzione-musicale">Produzione e arrangiamento</a>
+                            </li>
+                            <li class="playlist-item" id="algofobia" data-src="./audio/Steve%20-%20Algofobia.mp3">
+                                <h3><button type="button" class="track-select" disabled><span class="track-name">Algofobia</span><span class="track-artist">Steve</span></button></h3>
+                                <p class="track-genre">Musica italiana</p>
+                                <p class="track-credit"><span>Jo Boschetti:</span> <span class="track-work">Produzione artistica e musicale, registrazione, mix e mastering</span></p>
+                                <a class="context-link" href="./metodo.html#produzione-musicale">Produzione e arrangiamento</a>
+                            </li>
+                            <li class="playlist-item" id="jenga" data-src="./audio/MZeta%20Jenga%20Feat%20jkmap.mp3">
+                                <h3><button type="button" class="track-select" disabled><span class="track-name">Jenga</span><span class="track-artist">MZeta feat. JK</span></button></h3>
+                                <p class="track-genre">Pop rap</p>
+                                <p class="track-credit"><span>Jo Boschetti:</span> <span class="track-work">Registrazione, mix e mastering su base</span></p>
+                                <a class="context-link" href="./registrazione-voce.html">Registrazione voce a Viterbo</a>
+                            </li>
+                        </ul>
                     </div>
-                    <audio id="audioPortfolio" preload="auto"></audio>
-                </div>
+                    <audio id="audioPortfolio" preload="none"></audio>
+                </section>
             </div>
         </div>
     </div>

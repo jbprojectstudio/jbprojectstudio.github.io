@@ -9,50 +9,6 @@
         redirectLegacyHomeAnchor();
         window.addEventListener('hashchange', redirectLegacyHomeAnchor);
 
-// 1. CARTELLA FILE AUDIO
-        const AUDIO_FOLDER = "audio/"; 
-
-        // 2. LISTA A/B (MIX vs MASTER)
-        const AB_FILES_LIST = [
-            {
-                title: "d0sky - L'hai voluto tu (rap pop)",
-                description: "Produzione Vocale | Mix & Master",
-                master: "audio/d0sky - l'hai voluto tu.mp3",
-                raw: "audio/d0sky - l'hai voluto tu_raw.mp3" 
-            },
-            {
-                title: "Marco Delpapa - Ovunque e per sempre (rockpop)",
-                description: "Produzione artistica, musicale, registrazione, mix & mastering", 
-                master: "audio/Marco Delpapa ovunque e per sempre.mp3",
-                raw: "audio/Marco Delpapa ovunque e per sempre_raw.mp3" 
-            },
-        ];
-
-        // 3. LISTA PORTFOLIO
-        const PORTFOLIO_FILES_LIST = [
-            {
-                title: "Laureato - Paris (Hip Hop)",
-                description: "Produzione artistica, musicale, registrazione, mix & mastering", 
-                src: "audio/Laureato - Paris.mp3"
-            },
-            {
-                title: "MZeta - Apocalisse (pop)",
-                description: "Produzione artistica, musicale, registrazione, mix & mastering", 
-                src: "audio/MZeta - apocalisse.mp3"
-            },
-            {
-                title: "Steve - Algofobia (Musica italiana)",
-                description: "Produzione artistica, musicale, registrazione, mix & mastering", 
-                src: "audio/Steve - Algofobia.mp3"
-            },
-            {
-                title: "MZeta Feat JK - Jenga (pop rap)",
-                description: "Registrazione, Mix & Mastering su base", 
-                src: "audio/MZeta Jenga Feat jkmap.mp3"
-            },
-        ];
-
-        // 4. LISTA RECENSIONI
         const REVIEWS_DATA = [
             {
                 name: "Lidia Callau Cisneros",
@@ -119,18 +75,6 @@
             }
         }
 
-        function getFileParts(filename) {
-            if (!filename) return { name: "", ext: "" };
-            const lastDotIndex = filename.lastIndexOf('.');
-            if (lastDotIndex === -1) return { name: filename, ext: '' }; 
-            return { name: filename.substring(0, lastDotIndex), ext: filename.substring(lastDotIndex) };
-        }
-
-        function getSafePath(filename) {
-            if (filename.startsWith('http')) return filename;
-            return AUDIO_FOLDER + encodeURIComponent(filename.trim());
-        }
-
         function formatTime(seconds) {
             if(!seconds || isNaN(seconds)) return "0:00";
             let minutes = Math.floor(seconds / 60);
@@ -140,55 +84,32 @@
             return minutes + ":" + secs;
         }
 
-        // --- COSTRUZIONE LISTE AUDIO ---
-        function parseABList(list) {
-            const parsed = [];
-            list.forEach(item => {
-                if (typeof item === 'string') {
-                    if (item.toLowerCase().includes('_raw.')) return; 
-                    const parts = getFileParts(item);
-                    let cleanTitle = parts.name.replace(/-/g, ' ').replace(/_/g, ' ');
-                    const rawFileName = `${parts.name}_raw${parts.ext}`;
-                    parsed.push({
-                        title: cleanTitle,
-                        description: "",
-                        srcA: getSafePath(rawFileName),
-                        srcB: getSafePath(item)
-                    });
-                } else if (typeof item === 'object') {
-                    parsed.push({
-                        title: item.title,
-                        description: item.description || "",
-                        srcA: item.raw,
-                        srcB: item.master
-                    });
-                }
-            });
-            return parsed;
-        }
-
-        function parsePortfolioList(list) {
-            return list.map(item => {
-                if (typeof item === 'string') {
-                    const parts = getFileParts(item);
-                    let cleanTitle = parts.name.replace(/-/g, ' ').replace(/_/g, ' ');
-                    return {
-                        title: cleanTitle,
-                        description: "",
-                        src: getSafePath(item)
-                    };
-                } else {
-                    return {
-                        title: item.title,
-                        description: item.description || "",
-                        src: item.src
-                    };
-                }
+        // Il Portfolio contiene brani, crediti e percorsi audio direttamente in HTML.
+        function readPlaylist(list, onSelect) {
+            if (!list) return [];
+            return Array.from(list.querySelectorAll('.playlist-item'), (item, index) => {
+                const button = item.querySelector('.track-select');
+                button.disabled = false;
+                button.addEventListener('click', () => onSelect(index));
+                return {
+                    title: `${item.querySelector('.track-artist').textContent}: ${item.querySelector('.track-name').textContent}`,
+                    description: item.querySelector('.track-work').textContent,
+                    src: item.dataset.src,
+                    srcA: item.dataset.raw,
+                    srcB: item.dataset.src
+                };
             });
         }
 
-        const abTracksData = (typeof AB_FILES_LIST !== 'undefined') ? parseABList(AB_FILES_LIST) : [];
-        const portfolioTracksData = (typeof PORTFOLIO_FILES_LIST !== 'undefined') ? parsePortfolioList(PORTFOLIO_FILES_LIST) : [];
+        function markActiveTrack(list, index) {
+            if (!list) return;
+            list.querySelectorAll('.playlist-item').forEach((item, i) => {
+                const active = i === index;
+                item.classList.toggle('active', active);
+                if (active) item.querySelector('.track-select').setAttribute('aria-current', 'true');
+                else item.querySelector('.track-select').removeAttribute('aria-current');
+            });
+        }
 
         // --- PLAYER A/B ---
         const abPlayer = {
@@ -219,8 +140,8 @@
                 this.audioA.volume = 1;
                 this.audioB.volume = 0;
 
-                this.renderPlaylist();
-                if(abTracksData.length > 0) {
+                this.tracks = readPlaylist(this.playlistList, index => this.loadTrack(index));
+                if(this.tracks.length > 0) {
                     this.setTrackData(0, false);
                 }
 
@@ -262,18 +183,6 @@
                 });
             },
 
-            renderPlaylist: function() {
-                if(!this.playlistList) return;
-                this.playlistList.innerHTML = '';
-                abTracksData.forEach((track, index) => {
-                    let li = document.createElement('li');
-                    li.className = 'playlist-item';
-                    li.innerHTML = `<span class="item-title">${track.title}</span>`;
-                    li.addEventListener('click', () => this.loadTrack(index));
-                    this.playlistList.appendChild(li);
-                });
-            },
-
             forcePause: function() {
                 if(this.audioA) {
                     this.audioA.pause();
@@ -286,31 +195,23 @@
 
             setTrackData: function(index, autoPlay) {
                 this.currentTrackIndex = index;
-                const track = abTracksData[index];
+                const track = this.tracks[index];
                 
                 this.audioA.pause();
                 this.audioB.pause();
                 this.progressBar.value = 0;
 
+                this.currTimeDisplay.innerText = '0:00';
+                this.durDisplay.innerText = '0:00';
                 this.audioA.src = track.srcA;
                 this.audioB.src = track.srcB;
                 
                 this.titleDisplay.innerText = track.title;
                 if(this.descDisplay) this.descDisplay.innerText = track.description || "";
 
-                if(this.playlistList) {
-                    this.playlistList.querySelectorAll('.playlist-item').forEach((item, i) => {
-                        item.classList.toggle('active', i === index);
-                    });
-                }
+                markActiveTrack(this.playlistList, index);
 
-                this.activeTrackLabel = 'A';
-                this.audioA.volume = 1;
-                this.audioB.volume = 0;
-                
-                this.switchBtns.forEach(btn => btn.classList.remove('active'));
-                const btnA = document.querySelector('.switch-btn[data-track="A"]');
-                if(btnA) btnA.classList.add('active');
+                this.switchAB('A');
 
                 if (autoPlay) {
                     this.playAudio();
@@ -360,17 +261,13 @@
 
             switchAB: function(target) {
                 this.activeTrackLabel = target;
-                this.switchBtns.forEach(btn => btn.classList.remove('active'));
-
-                if (target === 'A') {
-                    this.audioA.volume = 1;
-                    this.audioB.volume = 0;
-                    document.querySelector('.switch-btn[data-track="A"]').classList.add('active');
-                } else {
-                    this.audioA.volume = 0;
-                    this.audioB.volume = 1;
-                    document.querySelector('.switch-btn[data-track="B"]').classList.add('active');
-                }
+                this.switchBtns.forEach(btn => {
+                    const selected = btn.dataset.track === target;
+                    btn.classList.toggle('active', selected);
+                    btn.setAttribute('aria-pressed', String(selected));
+                });
+                this.audioA.volume = target === 'A' ? 1 : 0;
+                this.audioB.volume = target === 'A' ? 0 : 1;
             },
 
             updateProgress: function() {
@@ -406,8 +303,8 @@
 
                 if (!this.audio) return;
 
-                this.renderPlaylist();
-                if(portfolioTracksData.length > 0) this.setTrackData(0, false);
+                this.tracks = readPlaylist(this.playlistList, index => this.loadTrack(index));
+                if(this.tracks.length > 0) this.setTrackData(0, false);
 
                 this.playBtn.addEventListener('click', () => this.togglePlay());
                 
@@ -434,18 +331,6 @@
                 });
             },
 
-            renderPlaylist: function() {
-                if(!this.playlistList) return;
-                this.playlistList.innerHTML = '';
-                portfolioTracksData.forEach((track, index) => {
-                    let li = document.createElement('li');
-                    li.className = 'playlist-item';
-                    li.innerHTML = `<span class="item-title">${track.title}</span>`;
-                    li.addEventListener('click', () => this.loadTrack(index));
-                    this.playlistList.appendChild(li);
-                });
-            },
-
             forcePause: function() {
                 if(this.audio) {
                     this.audio.pause();
@@ -456,19 +341,17 @@
 
             setTrackData: function(index, autoPlay) {
                 this.currentTrackIndex = index;
-                const track = portfolioTracksData[index];
+                const track = this.tracks[index];
                 
                 this.audio.pause();
                 this.progressBar.value = 0;
+                this.currTimeDisplay.innerText = '0:00';
+                this.durDisplay.innerText = '0:00';
                 this.audio.src = track.src;
                 this.titleDisplay.innerText = track.title;
                 if(this.descDisplay) this.descDisplay.innerText = track.description || "";
                 
-                if(this.playlistList) {
-                    this.playlistList.querySelectorAll('.playlist-item').forEach((item, i) => {
-                        item.classList.toggle('active', i === index);
-                    });
-                }
+                markActiveTrack(this.playlistList, index);
 
                 if(autoPlay) {
                     this.playAudio();
