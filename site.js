@@ -65,6 +65,13 @@
         }));
 
         window.addEventListener('scroll', reveal);
+        // Count contact clicks without sending the link address or changing navigation.
+        document.addEventListener('click', event => {
+            const link = event.target instanceof Element ? event.target.closest('a[data-contact-event]') : null;
+            const name = link?.dataset.contactEvent;
+            if (name === 'whatsapp_click' || name === 'email_click') window.umami?.track?.(name);
+        });
+
         function reveal() {
             var reveals = document.querySelectorAll('.reveal');
             for (var i = 0; i < reveals.length; i++) {
