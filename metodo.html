@@ -21,7 +21,17 @@
 
 
     <link rel="stylesheet" href="./site.css?v=seo-20261223">
-    <script src="./site.js?v=seo-20261223" defer></script>
+    <style>
+        .service-index { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; margin-top: 18px; }
+        .service-index a { display: inline-flex; align-items: center; min-height: 44px; padding: 3px 4px; text-transform: none; letter-spacing: normal; }
+        #servizi-online, #servizi-online article[id] { scroll-margin-top: 100px; }
+        #servizi-online article { display: flex; flex-direction: column; align-items: flex-start; }
+        #servizi-online article h3 span { white-space: nowrap; color: #d4a4ff; }
+        #servizi-online article p.card-follow { margin-top: 12px; }
+        #servizi-online .offer-scope { margin: 12px 0 4px; }
+        #servizi-online .offer-scope strong { color: #ddd; }
+    </style>
+    <script src="./site.js?v=contatti-20261223" defer></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="71caf286-9fa4-46c6-ac5a-9c33f528cabc" data-domains="jbprojectstudio.com,www.jbprojectstudio.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
 <body>
@@ -79,6 +89,14 @@
         <div class="reveal active">
             <h2 class="section-title">Servizi di JB Project Studio</h2>
             <p class="section-subtitle">Una struttura attrezzata per ogni esigenza di produzione e registrazione.</p>
+            <nav class="service-index" aria-label="Vai al servizio">
+                <a class="context-link" href="#produzione-musicale">Produzione artistica</a>
+                <a class="context-link" href="./registrazione-voce.html">Registrazione voce</a>
+                <a class="context-link" href="./mix-mastering-online.html">Mix e mastering</a>
+                <a class="context-link" href="#solo-mastering">Solo mastering</a>
+                <a class="context-link" href="#consulenza-mix">Consulenza mix</a>
+                <a class="context-link" href="./editing-podcast.html">Editing podcast</a>
+            </nav>
             <div class="grid-3">
                 <div class="card">
                     <div class="icon-box">🎸</div>
@@ -97,6 +115,32 @@
                     <p>Lavoro su equilibrio, dinamica e definizione per far funzionare il brano in cuffia e su impianti diversi. Puoi mandarmi le tracce anche da remoto.</p>
                     <p class="card-follow"><a class="context-link" href="./mix-mastering-online.html">Mix e mastering online</a></p>
                 </div>
+            </div>
+        </div>
+    </section>
+    <section id="servizi-online" class="section-padding" aria-labelledby="servizi-online-title">
+        <div class="reveal active">
+            <h2 id="servizi-online-title" class="section-title">Mastering, consulenza mix e podcast online</h2>
+            <p class="section-subtitle">Mastering e consulenza mix hanno un prezzo fisso. Per il podcast preparo un preventivo. Mixaggio e produzione artistica restano progetti su misura, con un preventivo a parte.</p>
+            <div class="grid-3">
+                <article class="card" id="solo-mastering">
+                    <h3>Solo mastering <span>· 50&nbsp;€ a brano</span></h3>
+                    <p>Se il mix è già pronto, lo rifinisco per la pubblicazione. Preferisco lo stem mastering: lavoro su gruppi come voce, batteria, basso e strumenti, senza rifare il mix. Se hai solo il file stereo, partiamo da quello.</p>
+                    <p class="offer-scope"><strong>Cosa include:</strong> il master di un brano, fino a 3 revisioni e consegna entro 3 giorni lavorativi.</p>
+                    <p class="card-follow"><a href="https://wa.me/393485491400" data-contact-event="whatsapp_click" class="context-link" target="_blank" rel="noopener noreferrer">Scrivimi per il mastering</a></p>
+                </article>
+                <article class="card" id="consulenza-mix">
+                    <h3>Consulenza mix <span>· 35&nbsp;€</span></h3>
+                    <p>Stai mixando il tuo brano ma qualcosa non torna? Lo ascoltiamo insieme in videochiamata. Ti dico quali interventi provare prima, così puoi riprendere il mix da dove sei arrivato.</p>
+                    <p class="offer-scope"><strong>Cosa include:</strong> ascolto del tuo mix e indicazioni pratiche, in ordine di priorità, per continuare a lavorarci.</p>
+                    <p class="card-follow"><a href="https://wa.me/393485491400" data-contact-event="whatsapp_click" class="context-link" target="_blank" rel="noopener noreferrer">Scrivimi per la consulenza</a></p>
+                </article>
+                <article class="card">
+                    <h3>Editing e post-produzione podcast</h3>
+                    <p>Lavoro da remoto sugli episodi del tuo podcast. Per un pacchetto mensile puoi scegliere tra pulizia e master dell'audio oppure montaggio completo.</p>
+                    <p class="card-follow"><a href="./editing-podcast.html" class="context-link">Cosa include l'editing podcast</a></p>
+                    <p class="card-follow"><a href="https://wa.me/393485491400" data-contact-event="whatsapp_click" class="context-link" target="_blank" rel="noopener noreferrer">Scrivimi per un preventivo podcast</a></p>
+                </article>
             </div>
         </div>
     </section>
