@@ -983,3 +983,45 @@ main > section[id] { scroll-margin-top: 80px; }
 @media (max-width: 560px) {
     .hero.hero--inner { min-height: 240px; padding-block: 34px; }
 }
+
+/* Service pages and crawlable portfolio credits. */
+.context-link {
+    color: #d4a4ff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.context-link:hover { color: #ecd5ff; }
+.context-link:focus-visible, .track-select:focus-visible { outline: 2px solid #d4a4ff; outline-offset: 3px; }
+.card-follow { margin-top: 12px; }
+#produzione-musicale, #confronti, #lavori-finiti, .playlist-item[id] { scroll-margin-top: 100px; }
+.detail-content { max-width: 1280px; margin-inline: auto; }
+.detail-content > section + section { margin-top: clamp(32px, 6vw, 74px); }
+.detail-content .card h3 { margin-bottom: 10px; }
+.detail-note { text-align: center; }
+.detail-note p { max-width: 64ch; margin: 0 auto 12px; color: var(--text-muted); }
+.detail-actions { margin-top: 24px; }
+.playlist { padding-right: 0; list-style: none; max-height: none; overflow: visible; }
+.playlist-header { font-size: .94rem; }
+.playlist-intro { color: var(--text-muted); font-size: .88rem; margin-bottom: 14px; }
+.playlist-item { display: block; cursor: default; }
+.track-select {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: flex-start;
+    background: none;
+    padding: 4px 0;
+    border: 0;
+    font: inherit;
+    font-size: 1rem;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+}
+.track-select:disabled { cursor: default; opacity: 1; }
+.track-select .track-name { text-decoration: underline; text-underline-offset: .2em; }
+.track-select:disabled .track-name { text-decoration: none; }
+.track-artist, .track-genre, .track-credit { font-size: .88rem; color: var(--text-muted); }
+.track-credit { margin: 3px 0 6px; }
+.playlist-item .context-link { font-size: .85rem; }
