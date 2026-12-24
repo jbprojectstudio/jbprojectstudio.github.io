@@ -1,0 +1,15 @@
+{
+  "name": "jb-studio-gestionale",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.tsx --bundle --minify --legal-comments=inline --outfile=app.js"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

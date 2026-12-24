@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C6I/GvzIDWQZIOl57dUj8GBIK5/UAT+S8vvClXjrDyU='; style-src 'sha256-f28wItQ6aHWipw33xReYzx4ExXCIh8n8e3cKApeV+/M='; img-src data:; form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="data:,">
+  <title>Gestionale | Prova HomeBank</title>
+  <style>
+    :root{color-scheme:dark;--bg:#141920;--panel:#1b222c;--line:#334052;--text:#edf2f5;--muted:#bac6d1;--gold:#8ad9c5}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.55 system-ui,sans-serif}
+    main{max-width:60rem;margin:auto;padding:clamp(1rem,4vw,2.4rem)}h1,h2{line-height:1.15;margin:0 0 .6rem}h1{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:-.045em}h2{font-size:1.3rem}
+    p{margin:.35rem 0 .8rem}.kicker{color:var(--gold);font-size:.78rem;font-weight:750;letter-spacing:.16em;text-transform:uppercase}.muted,small{color:var(--muted)}
+    section{background:var(--panel);border:1px solid var(--line);border-radius:1rem;margin:1rem 0;padding:clamp(.9rem,3vw,1.35rem)}
+    label{display:grid;gap:.3rem;font-weight:650;min-width:0}button,select,input::file-selector-button{min-height:44px;padding:.55rem .7rem;border:1px solid #657687;border-radius:.5rem;background:#242e3a;color:var(--text);font:inherit}input,select{min-inline-size:0;max-width:100%;width:100%;font:inherit}input::file-selector-button{margin-right:.5rem;color:var(--gold)}button:disabled{opacity:.5}button:not(:disabled),select,input::file-selector-button{cursor:pointer}.back{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);text-underline-offset:.2em}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    .row,.filters,.totals{display:grid;gap:.7rem}.row{grid-template-columns:1fr auto;align-items:end}.filters{grid-template-columns:.8fr 1fr 1fr}.totals{grid-template-columns:repeat(4,minmax(0,1fr));margin:.9rem 0}.total{border:1px solid var(--line);padding:.55rem .65rem;border-radius:.65rem;overflow-wrap:anywhere}.total strong{display:block;font-size:1.08rem;font-variant-numeric:tabular-nums}.total small{display:block}.error{color:#ffafaa}.notice{border-left:3px solid var(--gold);padding-left:.65rem;overflow-wrap:anywhere}
+    ol{padding:0;margin:0;list-style:none}.movement{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .75rem;padding:.65rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.movement b:last-of-type{text-align:right;font-variant-numeric:tabular-nums}.movement small{display:block}.pager{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:.6rem}
+    @media(max-width:37rem){.row,.filters{grid-template-columns:minmax(0,1fr)}.totals{grid-template-columns:1fr 1fr}.row button{justify-self:start}}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<main>
+  <header><p><a href="./" class="back">← Torna al registro</a></p><p class="kicker">JB Project Studio · Gestionale</p><h1>Prova HomeBank</h1><p class="muted">Controlla come il gestionale legge i movimenti di un anno, prima di importarli.</p></header>
+  <section aria-labelledby="source-title">
+    <h2 id="source-title">1. Apri una copia .xhb</h2>
+    <p>Il browser legge il file su questo dispositivo. Non lo carica online, non lo salva e non modifica l'originale.</p>
+    <div class="row"><label for="source">File HomeBank<input id="source" type="file" accept=".xhb"></label><button id="clear" type="button" hidden>Svuota anteprima</button></div>
+    <p id="message" class="muted" role="status">Nessun file aperto. Questa prova non salva né esporta movimenti.</p>
+  </section>
+  <section id="preview" aria-labelledby="preview-title" hidden>
+    <h2 id="preview-title">2. Controlla per anno</h2>
+    <div class="filters"><label for="year">Anno<select id="year"></select></label><label for="client">Cliente<select id="client"></select></label><label for="service">Servizio<select id="service"></select></label></div>
+    <p class="muted">Conti → clienti. Categorie → servizi. Se manca un'etichetta di pagamento riconoscibile, la riga resta «Da verificare», fuori dall'incassato.</p>
+    <div class="totals" id="totals"></div>
+    <p class="notice muted" id="scope"></p>
+    <ol id="rows" aria-label="Dettaglio movimenti"></ol>
+    <div class="pager" id="pager" hidden><button id="prev" type="button">Indietro</button><span id="page" class="muted"></span><button id="next" type="button">Avanti</button></div>
+  </section>
+</main>
+<script>
+'use strict';
+const ui = Object.fromEntries('source clear message preview year client service totals scope rows pager prev next page'.split(' ').map(id => [id,document.getElementById(id)]));
+const states = ['Incassato','Previsto','Forse','Da verificare'];
+const euros = new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'});
+const MAX_FILE = 16 * 1024 * 1024, PAGE_SIZE = 20;
+let data = null, revision = 0, offset = 0;
+function fail(message) { throw new Error(message); }
+function element(name, value, className) {
+  const node = document.createElement(name);
+  if (value !== undefined) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+function attrs(node,key) { return node.getAttribute(key) || ''; }
+function key(node,name) { return attrs(node,name).replace(/^0+(?=\d)/,''); }
+function dateFromOrdinal(raw) {
+  const day = Number(raw);
+  return /^\d+$/.test(raw) && day >= 1 && day <= 3652059
+    ? new Date((day - 719163)*86400000).toISOString().slice(0,10) : '';
+}
+function money(raw) {
+  if (raw.length > 50 || !/^[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(raw)) return null;
+  const scaled = Number(raw)*100, cents = Math.round(scaled);
+  return Number.isSafeInteger(cents) && Math.abs(cents) <= 1e11 && Math.abs(scaled-cents) < .001 ? cents : null;
+}
+function integer(raw) { return /^\d{1,5}$/.test(raw || '0') ? Number(raw || '0') : NaN; }
+function parse(text) {
+  if (/<!\s*(?:DOCTYPE|ENTITY)\b/i.test(text)) fail('Il file contiene dichiarazioni XML non supportate. Non è stato aperto.');
+  const xml = new DOMParser().parseFromString(text,'application/xml');
+  const root = xml.documentElement;
+  if (!root || xml.getElementsByTagNameNS('*','parsererror').length) fail('Non riesco a leggere il file: XML incompleto o non valido.');
+  if (root.nodeName !== 'homebank' || root.namespaceURI) fail('Questo file non sembra un archivio HomeBank .xhb.');
+  const version = attrs(root,'v'), build = attrs(root,'d');
+  if (version !== '1.6' || !/^0?5(?:09|10)\d{2}$/.test(build)) fail('Formato non coperto da questa prova. Apri la copia in HomeBank e controlla la versione, senza risalvare il file originale.');
+  const entries = Array.from(root.children);
+  const index = tag => {
+    const result = new Map();
+    for (const node of entries.filter(node => node.nodeName === tag)) {
+      const id = key(node,'key');
+      if (!/^\d+$/.test(id) || result.has(id)) fail('Ci sono identificativi mancanti o duplicati nei dati di HomeBank.');
+      result.set(id,node);
+    }
+    return result;
+  };
+  const accounts = index('account'), categories = index('cat'), currencies = index('cur');
+  const defaultCurrency = entries.find(node => node.nodeName === 'properties');
+  const counts = new Map(), rows = [];
+  let undated = 0, templates = 0;
+  for (const node of entries) {
+    if (node.nodeName === 'fav') { templates++; continue; }
+    if (node.nodeName !== 'ope') continue;
+    const date = dateFromOrdinal(attrs(node,'date'));
+    if (!date) { undated++; continue; }
+    const year = date.slice(0,4);
+    const stat = counts.get(year) || {seen:0,nonIncome:0,review:0};
+    counts.set(year, stat);
+    stat.seen++;
+    const flags = integer(attrs(node,'flags')), status = integer(attrs(node,'st'));
+    const cents = money(attrs(node,'amount'));
+    const ac = key(node,'account'), cat = key(node,'category');
+    const account = accounts.get(ac), category = categories.get(cat);
+    const currency = account && (key(account,'curr') || (defaultCurrency && key(defaultCurrency,'curr')));
+    const destination = key(node,'dst_account'), linked = key(node,'kxfer');
+    const payment = integer(attrs(node,'paymode'));
+    if ((cents !== null && cents <= 0) || (flags & 24) || status === 3 || payment === 5 || (destination && destination !== '0') || (linked && linked !== '0')) { stat.nonIncome++; continue; }
+    if (cents === null || !Number.isFinite(flags) || ![0,1,2].includes(status) || !Number.isFinite(payment) || !account || !currencies.has(currency) || attrs(currencies.get(currency),'iso') !== 'EUR') { stat.review++; continue; }
+    const tags = new Set(attrs(node,'tags').toLowerCase().split(/\s+/));
+    const labels = states.slice(0,3).filter(state => tags.has(state.toLowerCase()));
+    const state = labels.length === 1 && !(labels[0] === 'Incassato' && (flags & 32)) ? labels[0] : states[3];
+    const split = Boolean(flags & 256) || ['scat','samt','smem'].some(attr => node.hasAttribute(attr));
+    const service = split ? 'Categoria divisa' : (!cat || cat === '0') ? 'Senza categoria' : category ? attrs(category,'name') || 'Categoria senza nome' : 'Categoria non trovata';
+    rows.push({date,year,ac,client:attrs(account,'name') || 'Conto senza nome',cat:split ? 'split' : cat || '0',service,cents,state});
+  }
+  if (rows.length > 65000) fail('Questa prova legge fino a 65.000 movimenti compatibili per file.');
+  if (!counts.size) fail('Non ho trovato movimenti con una data valida. I modelli HomeBank non fanno parte di questa prova.');
+  rows.sort((a,b) => b.date.localeCompare(a.date));
+  return {rows,counts,undated,templates,version:build};
+}
+function options(select, pairs) {
+  const old = select.value;
+  select.replaceChildren(...pairs.map(([key,label]) => new Option(label,key)));
+  if (pairs.some(([key]) => old === key)) select.value = old;
+}
+function filters() {
+  const rows = data.rows.filter(r => r.year === ui.year.value);
+  const opts = (id,label) => Array.from(new Map(rows.map(r => [r[id],r[label]]))).sort((a,b) => a[1].localeCompare(b[1],'it'));
+  options(ui.client,[['','Tutti i clienti'],...opts('ac','client')]);
+  options(ui.service,[['','Tutti i servizi'],...opts('cat','service')]);
+}
+function render() {
+  const year = ui.year.value, {seen,nonIncome,review} = data.counts.get(year);
+  const rows = data.rows.filter(r => r.year === year && (!ui.client.value || r.ac === ui.client.value) && (!ui.service.value || r.cat === ui.service.value));
+  ui.totals.replaceChildren(...states.map(state => {
+    const cell = element('div',undefined,'total'), match = rows.filter(r => r.state === state);
+    const cents = match.reduce((sum,row) => sum+row.cents,0);
+    cell.append(element('small',state),element('strong',euros.format(cents/100)),element('small',`${match.length} mov.`));
+    return cell;
+  }));
+  ui.scope.textContent = `${rows.length} in vista su ${seen} movimenti datati nell’anno. Esclusi nell’anno: ${nonIncome} uscite, zeri, giroconti o annullati; ${review} con dati o valuta non gestiti. Nell’intero file: ${data.undated} senza data valida, ${data.templates} modelli non letti.`;
+  const pages = Math.max(1,Math.ceil(rows.length/PAGE_SIZE));
+  offset = Math.min(offset,pages-1);
+  ui.rows.replaceChildren(...rows.slice(offset*PAGE_SIZE,(offset+1)*PAGE_SIZE).map(row => {
+    const item = element('li',undefined,'movement');
+    item.append(element('b',row.client),element('b',euros.format(row.cents/100)),element('small',`${row.date.split('-').reverse().join('/')} · ${row.service}`),element('small',row.state));
+    return item;
+  }));
+  ui.pager.hidden = pages === 1;
+  ui.prev.disabled = offset === 0; ui.next.disabled = offset+1 >= pages;
+  ui.page.textContent = `Pagina ${offset+1} di ${pages}`;
+}
+function clear(clearInput = true) {
+  revision++; data = null; offset = 0;
+  if (clearInput) ui.source.value = '';
+  ui.preview.hidden = true; ui.clear.hidden = true;
+  for (const node of [ui.year,ui.client,ui.service,ui.rows,ui.totals,ui.scope,ui.page]) node.replaceChildren();
+  ui.message.className = 'muted';
+  ui.message.textContent = 'Nessun file aperto. Questa prova non salva né esporta movimenti.';
+}
+ui.source.addEventListener('change',async () => {
+  const file = ui.source.files[0]; clear(false); const token = revision;
+  if (!file) return;
+  ui.clear.hidden = false; ui.message.textContent = 'Lettura della copia in corso…';
+  try {
+    if (!/\.xhb$/i.test(file.name)) fail('Scegli una copia con estensione .xhb.');
+    if (file.size > MAX_FILE) fail('Questa prova legge file fino a 16 MB.');
+    let text;
+    try { text = new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()); }
+    catch { fail('Non riesco a leggere questo file come testo UTF-8.'); }
+    if (token !== revision) return;
+    data = parse(text);
+    options(ui.year,Array.from(data.counts.keys()).sort().reverse().map(year => [year,year]));
+    filters(); render();
+    ui.message.textContent = `${file.name} · copia aperta in sola lettura`;
+    ui.preview.hidden = false;
+  } catch (error) {
+    if (token !== revision) return;
+    clear(); ui.message.className = 'error'; ui.message.textContent = error.message;
+  }
+});
+ui.clear.addEventListener('click',() => { clear(); ui.source.focus(); });
+ui.year.addEventListener('change',() => { offset=0; filters(); render(); });
+for (const id of ['client','service']) ui[id].addEventListener('change',() => { offset=0; render(); });
+ui.prev.addEventListener('click',() => { offset--; render(); });
+ui.next.addEventListener('click',() => { offset++; render(); });
+window.addEventListener('pagehide',() => clear());
+clear();
+</script>
+</body>
+</html>
