@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preload" as="image" href="./img/studio-back-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
     
     <title>Studio di registrazione a Viterbo | JB Project Studio</title>
     <meta name="description" content="Produzione artistica con Jo Boschetti. Registrazione voce a Viterbo su appuntamento, arrangiamento, mix e mastering online.">
@@ -112,6 +113,15 @@
     </script>
 
     <link rel="stylesheet" href="./site.css?v=seo-20261223">
+    <style>
+        @media (max-width: 768px) {
+            .hero {
+                background-image: linear-gradient(to bottom, rgba(5,5,5,0.4), var(--bg-color)),
+                                  linear-gradient(45deg, rgba(140,0,255,0.18), rgba(0,0,0,0.85)),
+                                  url('./img/studio-back-mobile.webp');
+            }
+        }
+    </style>
     <script src="./site.js?v=contatti-20261223" defer></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="71caf286-9fa4-46c6-ac5a-9c33f528cabc" data-domains="jbprojectstudio.com,www.jbprojectstudio.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
