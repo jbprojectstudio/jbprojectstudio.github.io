@@ -94,7 +94,7 @@
             "@id": "https://jbprojectstudio.com/#studio"
           },
           "areaServed": "Italia",
-          "description": "Mix e mastering online per artisti di ogni genere, anche come servizi separati."
+          "description": "Mix e mastering online, anche come servizi separati, per pop, urban, rap, hip hop, rock e musica cantautorale. Occasionalmente dance pop."
         },
         {
           "@type": "Service",
@@ -121,6 +121,13 @@
                                   url('./img/studio-back-mobile.webp');
             }
         }
+        .hero .hero-intro { margin-bottom: 1rem; }
+        .hero .hero-logo { width: min(210px, 31vw); }
+        .hero-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1.25rem; max-width: 680px; margin: 0 auto 1.25rem; text-align: left; }
+        .hero .hero-paths p { margin: 0; font-size: .95rem; line-height: 1.55; }
+        .hero-paths strong { color: var(--text, #fff); }
+        @media (max-width: 580px) { .hero-paths { grid-template-columns: 1fr; max-width: 30rem; } .hero .hero-logo { width: 92px; } }
+        @media (max-width: 560px) { main .hero { padding-top: 62px; } }
     </style>
     <script src="./site.js?v=contatti-20261223" defer></script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="71caf286-9fa4-46c6-ac5a-9c33f528cabc" data-domains="jbprojectstudio.com,www.jbprojectstudio.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
@@ -156,11 +163,13 @@
             </div>
 
             <h1><span>Produzione artistica</span>, dalla demo al brano finito</h1>
-            
-            <p>
-                Sono Jo Boschetti, produttore artistico al JB Project Studio. Ti aiuto a far prendere forma al tuo brano: dalla demo all'arrangiamento, con <a class="context-link" href="./registrazione-voce.html">registrazione voce a Viterbo</a> e <a class="context-link" href="./mix-mastering-online.html">mix e mastering online</a>.
+            <p class="hero-intro">
+                Sono Jo Boschetti. A Viterbo produco e <a class="context-link" href="./registrazione-voce.html">registro cantanti, rapper e cantautori</a>. Lavoro su pop, urban, rap, hip hop, rock e musica cantautorale. Ogni tanto anche dance pop. In studio ricevo su appuntamento; <a class="context-link" href="./mix-mastering-online.html">mix e mastering anche online</a>.
             </p>
-            
+            <div class="hero-paths">
+                <p><strong>Hai già una base?</strong> Lavoriamo su ritmo e interpretazione, poi registriamo la voce. <a class="context-link" href="./portfolio.html#jenga">Ascolta «Jenga»</a></p>
+                <p><strong>Parti da zero?</strong> Costruisco il beat e l'arrangiamento intorno alla tua voce. <a class="context-link" href="./metodo.html#produzione-musicale">Come lavoro</a> · <a class="context-link" href="./portfolio.html#paris">Ascolta «PARIS»</a></p>
+            </div>
             <div class="hero-actions">
                 <a href="./portfolio.html" class="btn-glow">Ascolta i Lavori</a>
                 <a href="https://wa.me/393485491400" data-contact-event="whatsapp_click" class="btn-glow btn-whatsapp" target="_blank" rel="noopener noreferrer">Chiedi un preventivo</a>
@@ -180,7 +189,7 @@
                 <div class="about-content">
                     <span class="about-role-tag">Produttore artistico e musicale, mix e mastering engineer</span>
                     <p class="about-text">
-                        Sono Giordano "Jo" Boschetti. Suono chitarra, basso e tastiere da oltre trent'anni e da più di quindici mi occupo di produzione e di suono. Lavoro con artisti di ogni genere.
+                        Sono Giordano "Jo" Boschetti. Suono chitarra, basso e tastiere da oltre trent'anni e da più di quindici mi occupo di produzione e di suono. Lavoro con artisti pop, urban, rap, hip hop, rock e di musica cantautorale. Ogni tanto anche dance pop.
                     </p>
                     <p class="about-text">
                         Per me produrre un brano vuol dire partire da quello che vuoi dire e capire insieme cosa gli serve. Possiamo mettere a fuoco l'arrangiamento, trovare il punto giusto per la voce e, se serve, suonare parti nuove. L'obiettivo è far suonare il pezzo come lo hai in testa, senza togliergli il suo carattere.
